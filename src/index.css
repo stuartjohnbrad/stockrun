@@ -136,3 +136,266 @@
     outline-offset: 2px;
   }
   
+
+  /* ---- Stage 2: inventory, forms and dialog ---- */
+
+  /* buttons */
+  .btn {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .btn--primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn--danger {
+    background: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  /* forms */
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .field span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .field input,
+  .field textarea {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    width: 100%;
+  }
+
+  /* two fields side by side where they fit, e.g. price + shop */
+  .field-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  /* confirmation shown after adding an item */
+  .notice {
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  /* search box above the inventory list */
+  .search {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  /* status filter chips */
+  .chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    text-transform: capitalize;
+  }
+
+  .chip.is-active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* inventory list */
+  .item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .item-card__main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0; /* lets long names truncate instead of overflowing */
+  }
+
+  .item-card__name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .item-card__meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .item-card__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  /* status badges */
+  .badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    text-transform: capitalize;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .badge--bought {
+    color: var(--text);
+    border-color: var(--text-muted);
+  }
+
+  .badge--listed {
+    color: var(--warning);
+    border-color: var(--warning);
+  }
+
+  .badge--sold {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .profit {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .profit--loss {
+    color: var(--danger);
+  }
+
+  /* item detail page */
+  .detail {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .detail__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .detail__grid dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .detail__grid dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+
+  .detail__notes {
+    color: var(--text-muted);
+  }
+
+  /* the bought -> listed -> sold step box */
+  .next-step {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 14px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+
+  .detail__actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  /* delete confirmation dialog (native <dialog>, centred by the browser) */
+  .dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .dialog {
+    width: 100%;
+    max-width: 340px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .dialog p {
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+  }

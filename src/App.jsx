@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import TabBar from './components/TabBar.jsx'
 import ScanPage from './pages/ScanPage.jsx'
 import InventoryPage from './pages/InventoryPage.jsx'
+import ItemDetailPage from './pages/ItemDetailPage.jsx'
 import RunsPage from './pages/RunsPage.jsx'
 import StatsPage from './pages/StatsPage.jsx'
 
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/" element={<Navigate to="/scan" replace />} />
           <Route path="/scan" element={<ScanPage />} />
           <Route path="/inventory" element={<InventoryPage />} />
+          <Route path="/inventory/:id" element={<ItemDetailPage />} />
           <Route path="/runs" element={<RunsPage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="*" element={<Navigate to="/scan" replace />} />
