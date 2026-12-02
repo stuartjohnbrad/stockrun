@@ -5,6 +5,7 @@ import StatusBadge from '../components/StatusBadge.jsx'
 import ItemForm from '../components/ItemForm.jsx'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import { useItem, updateItem, deleteItem, markListed, markSold } from '../hooks/useItems.js'
+import { useObjectUrl } from '../hooks/useObjectUrl.js'
 import { formatGBP, formatGBPSigned, formatDate, profitFor } from '../lib/format.js'
 
 // whole or two-decimal pounds; the browser rejects "abc" or "12,50" before submit
@@ -16,6 +17,7 @@ export default function ItemDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const item = useItem(id)
+  const photoUrl = useObjectUrl(item?.photo)
 
   const [editing, setEditing] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
@@ -73,6 +75,8 @@ export default function ItemDetailPage() {
         />
       ) : (
         <div className="detail">
+          {photoUrl && <img src={photoUrl} alt={item.name} className="detail__photo" />}
+
           <dl className="detail__grid">
             <div>
               <dt>Bought for</dt>

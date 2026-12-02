@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PhotoCapture from './PhotoCapture.jsx'
 
 // whole or two-decimal pounds; the browser rejects "abc" or "12,50" before submit
 const PRICE_PATTERN = '\\d+(\\.\\d{1,2})?'
@@ -17,6 +18,9 @@ export default function ItemForm({ initial = {}, onSubmit, submitLabel = 'Save i
     soldPrice: '',
     ...initial,
   })
+
+  // the photo lives outside the text state: a Blob can't sit in an input's value
+  const [photo, setPhoto] = useState(initial.photo ?? null)
 
   /* list and sold price only make sense once the item reaches that
    status, otherwise the prices and the status can disagree.
@@ -39,6 +43,7 @@ export default function ItemForm({ initial = {}, onSubmit, submitLabel = 'Save i
       notes: form.notes.trim(),
       listPrice: toNumber(form.listPrice),
       soldPrice: toNumber(form.soldPrice),
+      photo,
     })
   }
 
@@ -102,7 +107,8 @@ export default function ItemForm({ initial = {}, onSubmit, submitLabel = 'Save i
               onChange={handleChange}
               inputMode="decimal"
               pattern={PRICE_PATTERN}
-              placeholder="Optional"
+              required
+              placeholder="0.00"
             />
           </label>
 
@@ -115,12 +121,18 @@ export default function ItemForm({ initial = {}, onSubmit, submitLabel = 'Save i
                 onChange={handleChange}
                 inputMode="decimal"
                 pattern={PRICE_PATTERN}
-                placeholder="Optional"
+                required
+                placeholder="0.00"
               />
             </label>
           )}
         </div>
       )}
+
+      <div className="field">
+        <span>Photo</span>
+        <PhotoCapture photo={photo} onChange={setPhoto} />
+      </div>
 
       <label className="field">
         <span>Notes</span>

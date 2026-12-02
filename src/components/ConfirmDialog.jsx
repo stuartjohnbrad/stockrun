@@ -11,16 +11,25 @@ export default function ConfirmDialog({ title, message, onConfirm, onCancel }) {
     ref.current.showModal()
   }, [])
 
+  function handleClick(e) {
+    /* only a click genuinely outside the card counts as a backdrop click;
+     clicks on the dialog's own padding must not close it */
+    const rect = ref.current.getBoundingClientRect()
+    const outside =
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    if (outside) onCancel()
+  }
+
   return (
     <dialog
       ref={ref}
       className="dialog"
       aria-label={title}
       onCancel={onCancel} // Escape key
-      onClick={(e) => {
-        // clicks on the backdrop register as clicks on the dialog element itself
-        if (e.target === ref.current) onCancel()
-      }}
+      onClick={handleClick}
     >
       <h2>{title}</h2>
       <p>{message}</p>
@@ -28,7 +37,6 @@ export default function ConfirmDialog({ title, message, onConfirm, onCancel }) {
         <button type="button" className="btn" onClick={onCancel}>
           Cancel
         </button>
-        {/* autoFocus puts keyboard users straight on the destructive action's neighbour */}
         <button type="button" className="btn btn--danger" onClick={onConfirm}>
           Delete
         </button>
