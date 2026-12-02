@@ -71,3 +71,8 @@ export function markSold(id, soldPrice) {
     soldAt: Date.now(),
   })
 }
+
+// find an item we have bought before so its name can pre-fill the add form
+export function findByBarcode(barcode) {
+  return db.items.where('barcode').equals(barcode).first()
+}
