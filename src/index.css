@@ -481,3 +481,119 @@
     white-space: nowrap;
     border: 0;
   }
+
+
+  /* ---- Stage 4: runs and mileage ---- */
+
+  /* error variant of the saved-item notice */
+  .notice--error {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  /* active run banner at the top of Runs */
+  .run-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .run-banner__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .run-banner__info span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .run-banner__info .run-banner__warn {
+    color: var(--warning);
+  }
+
+  /* full-width start button when no run is active */
+  .run-start {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    margin: 20px 0 10px;
+    font-size: 1.1rem;
+  }
+
+  /* ordered stops on the run detail page */
+  .stop-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stop {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .stop__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .stop__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .stop__header a {
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  .stop__noloc {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .stop__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .stop__items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .stop__items a {
+    color: inherit;
+  }

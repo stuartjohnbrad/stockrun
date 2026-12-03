@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import PhotoCapture from './PhotoCapture.jsx'
-
-// whole or two-decimal pounds; the browser rejects "abc" or "12,50" before submit
-const PRICE_PATTERN = '\\d+(\\.\\d{1,2})?'
+import { PRICE_PATTERN } from '../lib/validate.js'
 
 /* Controlled form shared by the Scan page (add) and the detail page
  (edit). Prices are typed as text then stored as numbers in pounds,

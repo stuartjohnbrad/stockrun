@@ -7,9 +7,7 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import { useItem, updateItem, deleteItem, markListed, markSold } from '../hooks/useItems.js'
 import { useObjectUrl } from '../hooks/useObjectUrl.js'
 import { formatGBP, formatGBPSigned, formatDate, profitFor } from '../lib/format.js'
-
-// whole or two-decimal pounds; the browser rejects "abc" or "12,50" before submit
-const PRICE_PATTERN = '\\d+(\\.\\d{1,2})?'
+import { PRICE_PATTERN } from '../lib/validate.js'
 
 /* /inventory/:id — view one item, edit its details, move it through
  bought -> listed -> sold, or delete it with a confirmation */

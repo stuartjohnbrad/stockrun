@@ -1,7 +1,9 @@
 import { lazy, Suspense, useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
 import ItemForm from '../components/ItemForm.jsx'
-import { addItem, findByBarcode } from '../hooks/useItems.js'
+import { addItem, updateItem, findByBarcode } from '../hooks/useItems.js'
+import { useActiveRun } from '../hooks/useRuns.js'
+import { useGeolocation } from '../hooks/useGeolocation.js'
 
 // lazy so the zxing library only downloads when the Scan tab is opened
 const BarcodeScanner = lazy(() => import('../components/BarcodeScanner.jsx'))
@@ -13,6 +15,8 @@ export default function ScanPage() {
   const [saved, setSaved] = useState(false)
   const [barcode, setBarcode] = useState(null) // null = still on the scanner
   const [prefillName, setPrefillName] = useState('')
+  const activeRun = useActiveRun()
+  const { getPosition, error: locationError } = useGeolocation()
 
   // called with the scanned code, or '' when the user skips scanning
   async function handleBarcode(code) {
@@ -25,18 +29,33 @@ export default function ScanPage() {
   }
 
   async function handleAdd(data) {
-    await addItem(data)
-    setSaved(true)
-    setBarcode(null) // back to the scanner for the next item
+    if (activeRun) {
+      /* save first so the button responds instantly — GPS can take the
+       full 10 s timeout indoors, and a frozen button invites a double
+       tap that saves the item twice. The location attaches when it arrives */
+      const id = await addItem({ ...data, runId: activeRun.id })
+      setSaved(true)
+      setBarcode(null)
+      const position = await getPosition()
+      if (position) await updateItem(id, { location: position })
+    } else {
+      await addItem(data)
+      setSaved(true)
+      setBarcode(null)
+    }
   }
 
   return (
     <>
       <PageHeader title="Scan" subtitle="Add stock as you buy it" />
 
+      {locationError && <p className="notice notice--error">{locationError}</p>}
+
       {barcode === null ? (
         <div className="scan-flow">
           {saved && <p className="notice">Item saved to inventory.</p>}
+          {/* banner so you know items are being tagged with the run */}
+          {activeRun && <p className="notice">Run in progress — items will be added to it.</p>}
           <Suspense
             fallback={
               <div className="empty-state">

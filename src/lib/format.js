@@ -33,6 +33,17 @@ export function formatDate(timestamp) {
   })
 }
 
+// date plus time, e.g. "3 Dec, 14:02"; used for run start and end times
+export function formatDateTime(timestamp) {
+  if (!timestamp) return '—'
+  return new Date(timestamp).toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
 /* profit only counts once the item is actually sold;
  before then the money is just tied up in stock */
 export function profitFor(item) {

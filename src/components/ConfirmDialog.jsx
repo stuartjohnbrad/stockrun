@@ -4,7 +4,14 @@ import { useEffect, useRef } from 'react'
  out of place on mobile and some browsers block it anyway.
  Built on the native <dialog>: showModal() traps keyboard focus,
  closes on Escape and dims the background for free */
-export default function ConfirmDialog({ title, message, onConfirm, onCancel }) {
+export default function ConfirmDialog({
+  title,
+  message,
+  confirmLabel = 'Delete',
+  danger = true, // false for non-destructive confirms like ending a run
+  onConfirm,
+  onCancel,
+}) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -37,8 +44,12 @@ export default function ConfirmDialog({ title, message, onConfirm, onCancel }) {
         <button type="button" className="btn" onClick={onCancel}>
           Cancel
         </button>
-        <button type="button" className="btn btn--danger" onClick={onConfirm}>
-          Delete
+        <button
+          type="button"
+          className={danger ? 'btn btn--danger' : 'btn btn--primary'}
+          onClick={onConfirm}
+        >
+          {confirmLabel}
         </button>
       </div>
     </dialog>

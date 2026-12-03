@@ -4,6 +4,7 @@ import ScanPage from './pages/ScanPage.jsx'
 import InventoryPage from './pages/InventoryPage.jsx'
 import ItemDetailPage from './pages/ItemDetailPage.jsx'
 import RunsPage from './pages/RunsPage.jsx'
+import RunDetailPage from './pages/RunDetailPage.jsx'
 import StatsPage from './pages/StatsPage.jsx'
 
 /* App shell: a scrolling content area above a fixed bottom tab bar.
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/inventory" element={<InventoryPage />} />
           <Route path="/inventory/:id" element={<ItemDetailPage />} />
           <Route path="/runs" element={<RunsPage />} />
+          <Route path="/runs/:id" element={<RunDetailPage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="*" element={<Navigate to="/scan" replace />} />
         </Routes>
