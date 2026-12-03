@@ -76,3 +76,9 @@ export function markSold(id, soldPrice) {
 export function findByBarcode(barcode) {
   return db.items.where('barcode').equals(barcode).first()
 }
+
+// every item in the database, for stats and CSV export
+export function useAllItems() {
+  const items = useLiveQuery(() => db.items.toArray(), [])
+  return items ?? []
+}
