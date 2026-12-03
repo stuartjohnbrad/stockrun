@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import { useRun, useRunItems, runTotals, groupStops } from '../hooks/useRuns.js'
 import { routeMiles, mileageAllowance, formatMiles } from '../lib/distance.js'
 import { formatGBP, formatDateTime } from '../lib/format.js'
+import { shareRun } from '../lib/share.js'
 
 /* /runs/:id — the stops of one run in time order, the items bought at
  each, plus spend and an estimated mileage for the trip */
@@ -10,6 +12,7 @@ export default function RunDetailPage() {
   const { id } = useParams()
   const run = useRun(id)
   const items = useRunItems(id)
+  const [shareFeedback, setShareFeedback] = useState(null)
 
   // same split as the item detail page: undefined loading, null not found
   if (run === undefined) {
@@ -36,6 +39,17 @@ export default function RunDetailPage() {
     stops.filter((stop) => stop.location).map((stop) => stop.location),
   )
 
+  // a one-line summary for the share sheet or the clipboard
+  async function handleShare() {
+    const summary = `Stock run ${formatDateTime(run.startedAt)}: ${count} items, ${formatGBP(
+      spend,
+    )} spent, ${formatMiles(miles)} estimated (${formatGBP(
+      mileageAllowance(miles),
+    )} mileage allowance).`
+    const result = await shareRun(summary)
+    if (result === 'copied') setShareFeedback('Summary copied to the clipboard.')
+  }
+
   return (
     <>
       <PageHeader
@@ -43,7 +57,14 @@ export default function RunDetailPage() {
         subtitle={`${formatDateTime(run.startedAt)} → ${
           run.endedAt ? formatDateTime(run.endedAt) : 'still going'
         }`}
+        action={
+          <button type="button" className="btn" onClick={handleShare}>
+            Share
+          </button>
+        }
       />
+
+      {shareFeedback && <p className="notice">{shareFeedback}</p>}
 
       <dl className="detail__grid">
         <div>

@@ -4,6 +4,7 @@ import ItemForm from '../components/ItemForm.jsx'
 import { addItem, updateItem, findByBarcode } from '../hooks/useItems.js'
 import { useActiveRun } from '../hooks/useRuns.js'
 import { useGeolocation } from '../hooks/useGeolocation.js'
+import { buzz } from '../lib/haptics.js'
 
 // lazy so the zxing library only downloads when the Scan tab is opened
 const BarcodeScanner = lazy(() => import('../components/BarcodeScanner.jsx'))
@@ -20,6 +21,7 @@ export default function ScanPage() {
 
   // called with the scanned code, or '' when the user skips scanning
   async function handleBarcode(code) {
+    if (code) buzz() // a successful scan vibrates (Android only)
     /* the lookup must finish before the form mounts, otherwise it opens
      with an empty name and ignores the result when it arrives */
     const previous = code ? await findByBarcode(code) : null
@@ -34,12 +36,14 @@ export default function ScanPage() {
        full 10 s timeout indoors, and a frozen button invites a double
        tap that saves the item twice. The location attaches when it arrives */
       const id = await addItem({ ...data, runId: activeRun.id })
+      buzz() // confirm the save with a vibration (Android only)
       setSaved(true)
       setBarcode(null)
       const position = await getPosition()
       if (position) await updateItem(id, { location: position })
     } else {
       await addItem(data)
+      buzz()
       setSaved(true)
       setBarcode(null)
     }
