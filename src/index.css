@@ -597,3 +597,73 @@
   .stop__items a {
     color: inherit;
   }
+
+
+  /* ---- Stage 5: toast, stats chart and data actions ---- */
+
+  /* service-worker messages, floating above the tab bar */
+  .toast {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    z-index: 30;
+  }
+
+  .toast__btn {
+    padding: 8px 12px;
+    flex-shrink: 0;
+  }
+
+  /* profit-by-month chart (plain SVG) */
+  .chart {
+    overflow-x: auto; /* lets many months scroll sideways on a phone */
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .chart svg {
+    display: block;
+  }
+
+  .chart__axis {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .chart__bar--pos {
+    fill: var(--accent);
+  }
+
+  .chart__bar--neg {
+    fill: var(--danger);
+  }
+
+  .chart__label {
+    fill: var(--text-muted);
+    font-size: 11px;
+  }
+
+  .chart__value {
+    fill: var(--text-muted);
+    font-size: 10px;
+  }
+
+  /* export and demo buttons */
+  .data-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }

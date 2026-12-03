@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import TabBar from './components/TabBar.jsx'
+import UpdateToast from './components/UpdateToast.jsx'
 import ScanPage from './pages/ScanPage.jsx'
 import InventoryPage from './pages/InventoryPage.jsx'
 import ItemDetailPage from './pages/ItemDetailPage.jsx'
@@ -27,6 +28,8 @@ export default function App() {
         </Routes>
       </main>
       <TabBar />
+      {/* offline / update messages from the service worker */}
+      <UpdateToast />
     </div>
   )
 }
