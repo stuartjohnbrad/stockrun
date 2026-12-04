@@ -42,7 +42,7 @@ export function useItem(id) {
 export function addItem(data) {
   return db.items.add({
     status: 'bought', // everything starts life as bought
-    runId: null, // runs are wired up in Stage 4
+    runId: null, // ScanPage sets this when a run is active
     createdAt: Date.now(),
     ...data,
   })

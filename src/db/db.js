@@ -1,7 +1,7 @@
 import Dexie from 'dexie'
 
 /* IndexedDB through Dexie. Chosen over localStorage because it stores
- objects and Blobs (photos arrive in Stage 3), supports indexes for
+ objects and Blobs (item photos), supports indexes for
  filtering by status, and is not capped at around 5 MB */
 
 export const db = new Dexie('stockrun')

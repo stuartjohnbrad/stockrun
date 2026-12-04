@@ -66,7 +66,7 @@ export default function ItemForm({ initial = {}, onSubmit, submitLabel = 'Save i
           value={form.barcode}
           onChange={handleChange}
           inputMode="numeric"
-          placeholder="Type it in for now"
+          placeholder="Scanned or typed in"
         />
       </label>
 
