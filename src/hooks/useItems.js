@@ -38,18 +38,34 @@ export function useItem(id) {
   return useLiveQuery(async () => (await db.items.get(Number(id))) ?? null, [id])
 }
 
+/* iOS Safari breaks a Blob that is read from IndexedDB and saved again
+ (WebKit bug 235687), and every Dexie update re-saves the whole item, so
+ marking an item listed would break its photo. Photos are therefore stored
+ as plain ArrayBuffer bytes, which survive being re-saved */
+async function storable(data) {
+  if (!(data.photo instanceof Blob)) return data
+  try {
+    return { ...data, photo: await data.photo.arrayBuffer() }
+  } catch {
+    // an old photo already broken by the bug can't be read; leave it as it is
+    const rest = { ...data }
+    delete rest.photo
+    return rest
+  }
+}
+
 // the write helpers return Dexie's own promise, so callers can still await them
-export function addItem(data) {
+export async function addItem(data) {
   return db.items.add({
     status: 'bought', // everything starts life as bought
     runId: null, // ScanPage sets this when a run is active
     createdAt: Date.now(),
-    ...data,
+    ...(await storable(data)),
   })
 }
 
-export function updateItem(id, changes) {
-  return db.items.update(Number(id), changes)
+export async function updateItem(id, changes) {
+  return db.items.update(Number(id), await storable(changes))
 }
 
 export function deleteItem(id) {

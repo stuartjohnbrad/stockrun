@@ -19,6 +19,6 @@ export async function shrinkImage(file) {
   canvas.getContext('2d').drawImage(bitmap, 0, 0, width, height)
   bitmap.close()
 
-  // toBlob hands us a JPEG Blob ready to drop straight into IndexedDB
+  // toBlob hands us a JPEG Blob; useItems stores its bytes in IndexedDB
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', JPEG_QUALITY))
 }
