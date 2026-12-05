@@ -6,14 +6,14 @@ export function useObjectUrl(blob) {
   const [url, setUrl] = useState(null)
 
   useEffect(() => {
-    if (!blob) {
-      setUrl(null)
-      return
-    }
-    const objectUrl = URL.createObjectURL(blob)
-    setUrl(objectUrl)
-    return () => URL.revokeObjectURL(objectUrl)
+    setUrl(blob ? URL.createObjectURL(blob) : null)
   }, [blob])
+
+  /* revoking the previous URL is a separate effect, so the cleanup runs
+   after the re-render that swapped the src: the old URL is never on
+   screen when revoked. Safari on iOS breaks an <img> whose object URL
+   is revoked while it is still displayed */
+  useEffect(() => () => url && URL.revokeObjectURL(url), [url])
 
   return url
 }
